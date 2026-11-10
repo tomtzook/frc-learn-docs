@@ -17,7 +17,7 @@ But _Machine Code_ can be very different between two different _CPUs_. It is dif
 
 The _Machine Code_ for performing an adding of `1 + 1` on _Intel_'s _x86_ architecture and on _ARM_'s _aarch64_ looks quite different
 ```
-// Intel x86: mov rax, 1
+// Intel x86: add rax, 1
 48 83 c0 01
 
 // Arm AArch64: ADD X0, X1, X2
@@ -40,7 +40,7 @@ Then although processors seem very similar, internally, at the lowest levels, th
 
 If we look back at the _Machine Code_ example I gave above, we can see that not only was the _Machine Code_ different between the architecture, but
 there was also a difference in the behaviour of the instructions:
-- _x86_'s instruction was `mov rax, 1` which basically does `rax += 1`
+- _x86_'s instruction was `add rax, 1` which basically does `rax += 1`
 - _aarch64_'s instruction was `add x0, x1, x2` which basically does `x0 = x1 + x2`
 
 So the two instruction sets are very different from one another, and thus the code will be very different.
