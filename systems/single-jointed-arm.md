@@ -11,8 +11,8 @@ The ligament has a specific mass, shape and length, while the joint is typically
 The motion of the shaft allows the rotation of the ligament around it as the axis of motion, thus its position is the position of the entire arm.
 
 We would thus have the following quantities
-- $m$ = mass of the ligament.
-- $l$ = length of the ligament.
+- $m$ = mass of the ligament in _kg_.
+- $l$ = length of the ligament in _meters_.
 - $l_g$ = length from the center of the ligament until its center of gravity.
 - $I$ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
 - $\alpha$ = angle between the ligament and the horizontal axis. Also the position of the shaft.
@@ -52,3 +52,52 @@ on top of that, so:
 $$ T_m = T_g + T_{move} $$
 
 $$ T_m = m g l_g \cos{\alpha} + I * acceleration $$
+
+If we want to know how much voltage is necessary to achieve such force, we must understand first
+that a DC motor's torque is dependent on current
+
+$$ T_m = K_t * i $$
+
+Where $K_t$ is the motors torque constant and $i$ is the current. The relationship between the current 
+and voltage of a motor is:
+
+$$ V = i R + K_e \omega $$
+
+$$ V = \frac{T_m}{K_t} * R + K_e \omega $$
+
+Where 
+- $V$ is the voltage in _volts_.
+- $R$ is the interbal motor aramture resistence in _ohms_.
+- $K_e$ is the Back EMF constant.
+- $\omega$ is the angular velocity in _rads per sec_.
+
+Let's try and plug everything in to calculate an exact value.
+We'll be using a _NEO v1.1_ motor running an arm made up of a
+full cylinder with properties:
+- $l$ = _1 meter_.
+- $l_g$ = _0.5 meters_.
+- $m$ = _0.2 kg_.
+
+We would need to calculate several constants first:
+
+$$ K_t = \frac{\tau_{stall}}{I_{stall}} = \frac{2.6}{105} = 0.0247 $$
+
+$$ K_e = \frac{60}{2 \pi K_v} = \frac{60}{2 \pi 473} = 0.0202 $$
+
+$$ R_{estimated} = \frac{V_{nominal}}{I_{stall}} = \frac{12}{105} = 0.114 $$
+
+> [!NOTE]
+> The above armature resistence is an estimation. Because
+> the motor is 3-phased its resistence model is not simple to calculate,
+> and very much dependent on the motor controller. 
+> REV has not published this information.
+
+$$ I = \frac{m * l^2}{3} = \frac{0.2 * 1^2}{3} = 0.066667 $$
+
+Now we can plug into the equations:
+
+$$ T_m = m g l_g \cos{\alpha} + I * acceleration = 0.2 * 9.8 * 0.5 \cos{0} + 0.066667 * 1 = 1.0466 $$
+
+$$ V = \frac{T_m}{K_t} * R + K_e \omega = \frac{1.0466}{0.0247} * 0.114 + 0.0202 * 0 = 4.83 $$
+
+So we need to provide about 4.82 _volts_ to get the needed force to start lifting the arm.
