@@ -33,7 +33,7 @@ It can include things like bearing friction, gear friction and so on. Generally,
 The force applied by the motor, assuming a typical DC brushless motor (which we typically use), is dependent on the specific motor, the current it is receiving and the gear ratio (if a gearbox is present). 
 As a rule of thumb though, a motor will produce enough torque at a given moment to overcome opposing forces if it can, so instead we can look at its force in relation to the others:
 
-$$ \sum \tau = I * \ddot{\alpha} $$ 
+$$ \sum \tau = I \ddot{\alpha} $$ 
 
 $$ T_m = I * \ddot{\alpha} + T_g + T_f $$
 
@@ -52,7 +52,7 @@ on top of that, so:
 
 $$ T_m = T_g + T_{move} $$
 
-$$ T_m = m g l_g \cos{\alpha} + I * \ddot{\alpha} $$
+$$ T_m = m g l_g \cos{\alpha} + I \ddot{\alpha} $$
 
 If we want to know how much voltage is necessary to achieve such force, we must understand first
 that a DC motor's torque is dependent on current
