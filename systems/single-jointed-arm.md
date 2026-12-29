@@ -29,4 +29,9 @@ $$ T_g = mg * l_g * \cos{\alpha} $$
 
 The force of the friction very much depends on the specific components that make up the rotating mechanism, making difficult to quantify without knowing more about the arm. We will leave it alone for now.
 
-The force applied by the motor, assuming a typical DC brushless motor (which we typically use), is dependent on 
+The force applied by the motor, assuming a typical DC brushless motor (which we typically use), is dependent on the specific motor, the current it is receiving and the gear ratio (if a gearbox is present). 
+As a rule of thumb though, a motor will produce enough torque at a given moment to overcome opposing forces if it can, so instead we can look at its force in relation to the others:
+
+$$ \sum \tau = I * acceleration $$ (Newton's second law)
+
+$$ T_m = I * acceleration + T_g + T_f $$
