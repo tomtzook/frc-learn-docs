@@ -40,3 +40,15 @@ The moment of inertia is calculated based on the shape of the ligament, which is
 A full cylinder, for example, would be:
 
 $$ I = \frac{m * l^2}{3} $$
+
+Let's put all this into some practice. Let us say that we want to
+know how much force is needed to start raising the arm at 1 m/s^2 acceleration when it is parallel to the floor.
+We can then see how much voltage the motor needs to provide us with such power. We will assume
+no friction to simplify the problem.
+
+We know that to resist gravity we must acheive the same force $T_g$. To acheive motion at an acceleation we would need to add force
+on top of that, so:
+
+$$ T_m = T_g + T_{move} &$
+
+$$ T_m = 
