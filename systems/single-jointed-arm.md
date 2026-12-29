@@ -2,4 +2,31 @@ An arm is a quite versitile system, able to moint a variety of tools for perform
 It can be quite complex however, depending on the amount of joints, degrees of freedom, the mounted tool and so on. This complexity is both mechanical and in control. 
 
 A single-jointed arm is a simplistic version, due to having only a single joint. It can still mount a variety of tools, but by virtue of having only one joint, can do less, reach less and such. 
-It is still possible to have several degrees of freedom on that one joint, and even make it telescopic to open up more possibilities though.
+It is still possible to have several degrees of freedom on that one joint, and even make it telescopic to open up more possibilities.
+
+## Mechanics
+
+Every arm is composed out of joints and ligaments. There are one of each on a single-jointed arm.
+The ligament has a specific mass, shape and length, while the joint is typically a shaft unto which the ligament is mounted.
+The motion of the shaft allows the rotation of the ligament around it as the axis of motion, thus its position is the position of the entire arm.
+
+We would thus have the following quantities
+- $ m $ = mass of the ligament.
+- $ l $ = length of the ligament.
+- $ l_g $ = length from the center of the ligament until its center of gravity.
+- $ I $ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
+- $ \alpha $ = angle between the ligament and the horizontal axis. Also the position of the shaft.
+
+There are 3 principal forces operating on the arm
+- $ T_g $ = the torque applied by gravity, trying to pull the arm down.
+- $ T_m $ = the torque applied by whatever moves the shaft. Typically a motor or some other actuator.
+- $ T_f $ = the torque applied from friction in the mechanical components, resisting the actuator motion. 
+
+The gravitational force depends on the center of mass of the ligament. Because the arm is not parallel to the ground always, the amount of force pushing down
+is dependent on the angle of the arm compared to the horizon. thus:
+
+$$ T_g = mg * l_g * \cos{\alpha} $$
+
+The force of the friction very much depends on the specific components that make up the rotating mechanism, making difficult to quantify without knowing more about the arm. We will leave it alone for now.
+
+The force applied by the motor, assuming a typical DC brushless motor (which we typically use), is dependent on 
