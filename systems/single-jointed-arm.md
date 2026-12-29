@@ -51,4 +51,4 @@ on top of that, so:
 
 $$ T_m = T_g + T_{move} &$
 
-$$ T_m = 
+$$ T_m = m g l_g \cos{\alpha} + I * acceleration $$
