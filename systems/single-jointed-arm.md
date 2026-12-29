@@ -49,6 +49,6 @@ no friction to simplify the problem.
 We know that to resist gravity we must acheive the same force $T_g$. To acheive motion at an acceleation we would need to add force
 on top of that, so:
 
-$$ T_m = T_g + T_{move} $&
+$$ T_m = T_g + T_{move} $$
 
 $$ T_m = m g l_g \cos{\alpha} + I * acceleration $$
