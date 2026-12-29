@@ -127,6 +127,8 @@ Now we can plug into the equations:
 
 $$ \tau_m = m g l_g \cos{\alpha} + J_{arm} \ddot{\alpha} = 0.2 * 9.8 * 0.5 * \cos{0} + 0.066667 * 1 = 1.0466 $$
 
+Because the $\tau_{stall}$ of _NEO v1.1_ is 2.6 _newton-meter_, and the required torque is 1.0466, the motor has the capability to provide the required power.
+
 $$ V = \frac{\tau_m}{K_t} R + K_e \omega = \frac{1.0466}{0.0247} * 0.114 + 0.0202 * 0 = 4.83 $$
 
 So we need to provide about 4.82 _volts_ to get the needed force to start lifting the arm.
@@ -134,3 +136,13 @@ So we need to provide about 4.82 _volts_ to get the needed force to start liftin
 > [!NOTE]
 > This is, of course, an idealized voltage and would not produce the exact results as we have calculated.
 > We use it to try and demonstrate the relationship between the motor voltage and the arm motion.
+
+These calculations help us in several respects:
+- We can check if the motor can handle the arm, and if not, see what gear ratio would help.
+- We can see how certain conditions affect the motor and what difficulties it may encounter, like how much work it takes to keep it in the air.
+- We can formulate the control loop.
+
+## Control
+
+Controlling a single-jointed arm typically requires setting the arm to different positions (shaft angles), based on automation or driver input, and keeping it in place to perform that task. Operating a mounted tool, or telescopic extensions are outside the scope of this section.
+
