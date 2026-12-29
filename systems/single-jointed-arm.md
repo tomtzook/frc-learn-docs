@@ -11,7 +11,7 @@ The ligament has a specific mass, shape and length, while the joint is typically
 The motion of the shaft allows the rotation of the ligament around it as the axis of motion, thus its position is the position of the entire arm.
 
 We would thus have the following quantities
-- $ m $ = mass of the ligament.
+- $m$ = mass of the ligament.
 - $ l $ = length of the ligament.
 - $ l_g $ = length from the center of the ligament until its center of gravity.
 - $ I $ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
@@ -32,6 +32,11 @@ The force of the friction very much depends on the specific components that make
 The force applied by the motor, assuming a typical DC brushless motor (which we typically use), is dependent on the specific motor, the current it is receiving and the gear ratio (if a gearbox is present). 
 As a rule of thumb though, a motor will produce enough torque at a given moment to overcome opposing forces if it can, so instead we can look at its force in relation to the others:
 
-$$ \sum \tau = I * acceleration $$ (Newton's second law)
+$$ \sum \tau = I * acceleration $$ 
 
 $$ T_m = I * acceleration + T_g + T_f $$
+
+The moment of inertia is calculated based on the shape of the ligament, which is why we can't give a general value or formula, though it does depend on the length and mass. 
+A full cylinder, for example, would be:
+
+$$ I = \frac{m * l^2}{3} $$
