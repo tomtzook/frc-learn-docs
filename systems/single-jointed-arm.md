@@ -12,15 +12,15 @@ The motion of the shaft allows the rotation of the ligament around it as the axi
 
 We would thus have the following quantities
 - $m$ = mass of the ligament.
-- $ l $ = length of the ligament.
-- $ l_g $ = length from the center of the ligament until its center of gravity.
-- $ I $ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
-- $ \alpha $ = angle between the ligament and the horizontal axis. Also the position of the shaft.
+- $l$ = length of the ligament.
+- $l_g$ = length from the center of the ligament until its center of gravity.
+- $I$ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
+- $\alpha$ = angle between the ligament and the horizontal axis. Also the position of the shaft.
 
 There are 3 principal forces operating on the arm
-- $ T_g $ = the torque applied by gravity, trying to pull the arm down.
-- $ T_m $ = the torque applied by whatever moves the shaft. Typically a motor or some other actuator.
-- $ T_f $ = the torque applied from friction in the mechanical components, resisting the actuator motion. 
+- $T_g$ = the torque applied by gravity, trying to pull the arm down.
+- $T_m$ = the torque applied by whatever moves the shaft. Typically a motor or some other actuator.
+- $T_f$ = the torque applied from friction in the mechanical components, resisting the actuator motion. 
 
 The gravitational force depends on the center of mass of the ligament. Because the arm is not parallel to the ground always, the amount of force pushing down
 is dependent on the angle of the arm compared to the horizon. thus:
