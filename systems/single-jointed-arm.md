@@ -1,5 +1,5 @@
-An arm is a quite versitile system, able to moint a variety of tools for performing different jobs: anything from picking up objects and placing them, to pressing buttons. 
-It can be quite complex however, depending on the amount of joints, degrees of freedom, the mounted tool and so on. This complexity is both mechanical and in control. 
+An arm is a quite versitile system, able to mount a variety of tools for performing different jobs: anything from picking up objects and placing them, to pressing buttons. 
+It can be quite complex however, depending on the amount of joints, degrees of freedom, the mounted tool and so on. This complexity is both mechanical and in controlling the arm.
 
 A single-jointed arm is a simplistic version, due to having only a single joint. It can still mount a variety of tools, but by virtue of having only one joint, can do less, reach less and such. 
 It is still possible to have several degrees of freedom on that one joint, and even make it telescopic to open up more possibilities.
@@ -13,9 +13,9 @@ The motion of the shaft allows the rotation of the ligament around it as the axi
 We would thus have the following quantities
 - $m$ = mass of the ligament in _kg_.
 - $l$ = length of the ligament in _meters_.
-- $l_g$ = length from the center of the ligament until its center of gravity.
-- $I$ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied (_Newton's Second Law of Motion_ for rotation).
-- $\alpha$ = angle between the ligament and the horizontal axis. Also the position of the shaft.
+- $l_g$ = length from the start of the ligament until its center of gravity, in _meters_.
+- $I$ = moment of inertia of the arm, describing it's tendency to rotate when a force is applied in _kg meters squared_ (_Newton's Second Law of Motion_ for rotation).
+- $\alpha$ = angle between the ligament and the horizontal axis in _radians_. Also the position of the shaft.
 
 There are 3 principal forces operating on the arm
 - $T_g$ = the torque applied by gravity, trying to pull the arm down.
@@ -37,12 +37,12 @@ $$ \sum \tau = I * acceleration $$
 $$ T_m = I * acceleration + T_g + T_f $$
 
 The moment of inertia is calculated based on the shape of the ligament, which is why we can't give a general value or formula, though it does depend on the length and mass. 
-A full cylinder, for example, would be:
+A uniform slender rod, for example, would have the following MOI::
 
 $$ I = \frac{m * l^2}{3} $$
 
 Let's put all this into some practice. Let us say that we want to
-know how much force is needed to start raising the arm at 1 m/s^2 acceleration when it is parallel to the floor.
+know how much force is needed to start raising the arm at _1 radians per second squared_ acceleration when it is parallel to the floor.
 We can then see how much voltage the motor needs to provide us with such power. We will assume
 no friction to simplify the problem.
 
@@ -72,8 +72,7 @@ Where
 - $\omega$ is the angular velocity in _rads per sec_.
 
 Let's try and plug everything in to calculate an exact value.
-We'll be using a _NEO v1.1_ motor running an arm made up of a
-full cylinder with properties:
+We'll be using a _NEO v1.1_ motor running an arm made up of a uniform slender rod with properties:
 - $l$ = _1 meter_.
 - $l_g$ = _0.5 meters_.
 - $m$ = _0.2 kg_.
