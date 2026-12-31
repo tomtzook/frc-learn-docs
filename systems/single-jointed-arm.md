@@ -198,8 +198,8 @@ it can then be converted to the gain:
 $$ K_g = \frac{OutPercent * V_{battery}}{\cos{\alpha_{measured}}} $$
 
 > [!NOTE]
-> We are working with voltages because PercentVBus is relative to the battery voltages
-> which does change. We want to get the same output no matter the batter state.
+> We are working with voltages because PercentVBus is relative to the battery voltage
+> which does change. We want to get the same output no matter the battery state.
 
 ### Feedback Controller
 
