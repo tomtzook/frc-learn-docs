@@ -146,3 +146,49 @@ These calculations help us in several respects:
 
 Controlling a single-jointed arm typically requires setting the arm to different positions (shaft angles), based on automation or driver input, and keeping it in place to perform that task. Operating a mounted tool, or telescopic extensions are outside the scope of this section.
 
+Let us then define control function $V_{out}(\alpha_{target})$ which provides output voltage for the motor, given a target position. 
+
+There are several options for out control function, using different types and combinations of open and closed control loops. For thr purpose of this article, we've
+selected a specific combination which should fit our needs nicely. We are going to create three layers of control based around a feedback controller:
+- A feedforward component will be used to counter gravitational forces.
+- A feedback controller will provide the main driving force.
+- A motion profile will create a smooth and measured motion for the arm.
+
+A feedback controller as the core controller only makes sense, both eliminating the
+need to come up with complex mathematical models, as well as handling unaccounted forces with no problem.
+
+The existence of the gravitational forces acting on the arm would cause some difficulties for the feedback controller, given that they alter the amount of force
+required to move the arm, and may compromise our gain tuning. A feedforward controller can be tuned to always counteract them, such
+that from the perspective of the feedback controller, gravity does not affect the arm.
+
+Lastly the motion profile can be used to smooth out the motion of the arm, given how delicate it may be to rough handling.
+
+### Feed-Forward Controller
+
+As specific, the point of this component is to counteract gravitational forces acting on the arm. For this to possible we must
+first understand them a bit.
+
+Recall that in the mechanics section we described this torque:
+
+$$ \tau_g = mg l_g \cos{\alpha} $$
+
+A keen observer will quickly notice that this is not a constant force, but rather changes
+with changes to the position of the arm (specified by $\alpha$). So we've got a function here, 
+and it is a cosine function even, with an amplitude of $mg l_g$ (describing the arm properties).
+
+**SHOW COSINE FUNC**
+
+Our feedforward controller can thus be defined as
+
+$$ V_{ff} = K_g \cos{\alpha} $$
+
+$K_g$ is the gain, both coverting to motor voltages and controlling the strength of
+the response. We can either calculate it based on the arm properties, or tune it manually.
+We will use the latter in reality, as to avoid problems with incorrect properties.
+
+one important thing to remember is that this feedforward is not constant, and must be
+re-calculated when the position changes, we will come back to this point when combining all the parts.
+
+### Feedback Controller
+
+### Motion Profile 
