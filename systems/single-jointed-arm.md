@@ -165,7 +165,7 @@ Lastly the motion profile can be used to smooth out the motion of the arm, given
 
 ### Feed-Forward Controller
 
-As specific, the point of this component is to counteract gravitational forces acting on the arm. For this to possible we must
+As specified, the point of this component is to counteract gravitational forces acting on the arm. For this to possible we must
 first understand them a bit.
 
 Recall that in the mechanics section we described this torque:
@@ -188,6 +188,14 @@ We will use the latter in reality, as to avoid problems with incorrect propertie
 
 one important thing to remember is that this feedforward is not constant, and must be
 re-calculated when the position changes, we will come back to this point when combining all the parts.
+
+A properly tuned controller will be able to keep the arm in place on its own, and we will use it to hold it. 
+A gain that is too will lead to gravity dropping the arm, while one that is too big will cause the arm to move. 
+
+In manual tuning, the simplest approach is finding what motor output ($OutPercent$) is capable of holding the arm in place for a specific angle,
+it can then be converted to the gain:
+
+$$ K_g = \frac{OutPercent * V_{battery}}{\cos{\alpha_{measured}}} $$
 
 ### Feedback Controller
 
