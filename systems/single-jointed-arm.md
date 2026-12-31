@@ -211,7 +211,14 @@ much force to get the arm to move, fighting just friction. This should make both
 tuning much easier and gains much smaller, avoiding classic overshooting or instability caused
 by high gains.
 
-It is likely that the _P_ would be enough to get the job done. 
+It is likely that the _proportial_ component would be enough to get the job done, and in that case we could simplify it all down to
+
+$$ V_{pid} = K_p (SP - PV) $$
+
+Where:
+- $K_p$ is the gain.
+- $SP$ is the target position (set point).
+- $PV$ is the current position (process variable).
 
 For more on _PID_, read [here](../control-systems/PID.md).
 
@@ -256,11 +263,37 @@ $$ x_t = x_{t-1} + v_t t + \frac{1}{2} a t^2 $$
 > [!NOTE]
 > In the acceleration phase we would use $+a$. 
 > In the deceleration phase we would use $-a$.
+
+> [!NOTE]
 > $t$ is the control loop cycle time, not the accumulated time.
-> We should also look one point forward in time, so as to specify where we should be in $t$ time, not where we were.
+> We should look one point forward in time, so as to specify where we should be in $t$ time, not where we were.
 
 We can then feed this target position $x_t$ (and potentially $v_t$) into our feedback controller
 to get it to move to that position. If the controller is well tuned, and the acceleration is sensible, 
 it should be able to follow the position closely, thus staying close to the calculated velocity and acceleration.
 
 For more on _motion profiling_, read [here](../control-systems/motion-profiling.md).
+
+### Full Controller
+
+With all out components ready, we can combine them and create the full controller. 
+It would look something like this:
+
+```
+calculate(currentPosition, targetPosition):
+    nextPosition = calculateMotionProfile(currentPosition, tartgetPosition)
+    pidOut = kp * (nextPosition - currentPosition)
+    ffOut = kg * cos(currentPosition)
+
+    return pidOut + ffOut
+```
+
+This is a simplification, of course, but it shows how all the parts work together.
+
+### Implementation
+
+#### Sensors
+
+#### On Robot Controller
+
+#### On Motor Controller 
