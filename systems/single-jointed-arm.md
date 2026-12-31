@@ -203,4 +203,64 @@ $$ K_g = \frac{OutPercent * V_{battery}}{\cos{\alpha_{measured}}} $$
 
 ### Feedback Controller
 
+Here we would use a typical _PID_ controller which would rely on position measurements
+to attempt to get the arm to a requested position. 
+
+Given that gravity has been accounted for, this controller doesnt have to apply
+much force to get the arm to move, fighting just friction. This should make both
+tuning much easier and gains much smaller, avoiding classic overshooting or instability caused
+by high gains.
+
+It is likely that the _P_ would be enough to get the job done. 
+
+For more on _PID_, read [here](../control-systems/PID.md).
+
 ### Motion Profile 
+
+The motion profile is plugged upon both earlier controllers to smooth out the 
+motion, and prevent overstressing the arm. 
+
+We would seek either Trapezoid or Triangle profile, where the motion is divided into
+- Acceleration to a desired speed.
+- Cruise at desired speed. (only for trapezoid)
+- Deceleration to stop.
+
+**SHOW GRAPH OF THIS**
+
+In either case, we would use linear mechanics to
+calculate desired positions for the arm and plug them into our feedback controller.
+This fragmentation allows us to force the arm to follow specific speeds and accelerations based
+on the calculated mechanics.
+
+Recall the behavior of a point object in constant acceleration:
+
+$$ x = x_0 + v_0 t + \frac{1}{2} a t^2 $$
+
+$$ v = v_0 + a t $$
+
+Where
+- $x$ is the resuling position.
+- $v$ is the resuling velocity.
+- $x_0$ is the initial position.
+- $v_0$ is the initial velocity.
+- $a$ is the acceleration.
+- $t$ is the time passed.
+
+Given this, a known acceleration, and a discrete-time control loop running
+every $t$, we can calculate a desired _next position_.
+
+$$ v_t = v_{t-1} + a t $$
+
+$$ x_t = x_{t-1} + v_t t + \frac{1}{2} a t^2 $$
+
+> [!NOTE]
+> In the acceleration phase we would use $+a$. 
+> In the deceleration phase we would use $-a$.
+> $t$ is the control loop cycle time, not the accumulated time.
+> We should also look one point forward in time, so as to specify where we should be in $t$ time, not where we were.
+
+We can then feed this target position $x_t$ (and potentially $v_t$) into our feedback controller
+to get it to move to that position. If the controller is well tuned, and the acceleration is sensible, 
+it should be able to follow the position closely, thus staying close to the calculated velocity and acceleration.
+
+For more on _motion profiling_, read [here](../control-systems/motion-profiling.md).
